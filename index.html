@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextPhase Foods | Frozen Fish, Turkey, Chicken &amp; Ice Block in Alimosho, Lagos</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brandGreen: '#0F5132',
+            brandGreenDark: '#0A3622',
+            brandIce: '#0EA5E9',
+            brandGold: '#F59E0B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Splash Screen Animation */
+    #splash-screen {
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.75s ease;
+    }
+    #splash-screen.splash-open {
+      opacity: 0;
+      transform: scale(1.15);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.03); }
+    }
+    .splash-logo-float {
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.65; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .splash-ring {
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+    #main-content {
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #main-content.content-hidden {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    #main-content.content-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased overflow-x-hidden">
+
+  <!-- Click-to-Enter Splash Screen -->
+  <div
+    id="splash-screen"
+    onclick="enterSite()"
+    role="button"
+    tabindex="0"
+    aria-label="Enter NextPhase Foods"
+    class="fixed inset-0 z-[100] bg-gradient-to-br from-[#146c43] via-brandGreen to-brandGreenDark flex flex-col items-center justify-center px-6 cursor-pointer select-none overflow-hidden"
+  >
+    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 border-white/25 splash-ring pointer-events-none"></div>
+    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border-2 border-white/15 splash-ring pointer-events-none" style="animation-delay: 1.1s;"></div>
+
+    <div class="splash-logo-float relative z-10 text-center">
+      <h1 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-white drop-shadow-2xl">
+        Next<span class="text-sky-300">Phase</span>
+      </h1>
+      <p class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-[0.22em] uppercase text-emerald-100">
+        FOODS
+      </p>
+      <p class="mt-6 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-white/80">
+        Frozen Fish &nbsp;&bull;&nbsp; Turkey &nbsp;&bull;&nbsp; Chicken &nbsp;&bull;&nbsp; Ice Block
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content" class="content-hidden">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-2 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-brandGreen text-white flex items-center justify-center font-black text-lg shadow-sm">
+            N
+          </div>
+          <div class="leading-tight">
+            <span class="block text-xl font-black tracking-tight text-brandGreen">
+              Next<span class="text-sky-600">Phase</span> Foods
+            </span>
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">
+              Alimosho, Lagos
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+          <a href="#about" class="hover:text-brandGreen transition-colors">About</a>
+          <a href="#products" class="hover:text-brandGreen transition-colors">What We Sell</a>
+          <a href="#gallery" class="hover:text-brandGreen transition-colors">Inside Store</a>
+          <a href="#why-us" class="hover:text-brandGreen transition-colors">Why Us</a>
+          <a href="#reviews" class="hover:text-brandGreen transition-colors">Reviews</a>
+          <a href="#contact" class="hover:text-brandGreen transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="tel:+2347063979520"
+            class="hidden sm:inline-flex items-center gap-2 bg-brandGreen hover:bg-brandGreenDark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm active:scale-95 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            Call Now
+          </a>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+            aria-label="Toggle Menu"
+          >
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2 shadow-lg">
+        <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandGreen">About</a>
+        <a href="#products" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandGreen">What We Sell</a>
+        <a href="#gallery" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandGreen">Inside Store</a>
+        <a href="#why-us" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandGreen">Why Us</a>
+        <a href="#reviews" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandGreen">Reviews</a>
+        <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandGreen">Contact</a>
+        <a
+          href="tel:+2347063979520"
+          class="mt-2 flex items-center justify-center gap-2 bg-brandGreen text-white text-sm font-semibold px-4 py-3 rounded-full"
+        >
+          Call +234 706 397 9520
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section id="home" class="bg-gradient-to-br from-[#146c43] via-brandGreen to-brandGreenDark text-white py-20 sm:py-28 px-4 sm:px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-300">
+            <span>★ 4.3 Rating (16 Reviews)</span>
+            <span class="text-white/50">&bull;</span>
+            <span class="text-white">Mon, Wed, Fri–Sat: 8AM–7PM &bull; Tue, Thu: 8AM–6PM</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight">
+            Next<span class="text-sky-300">Phase</span> Foods
+          </h1>
+          <p class="text-sm sm:text-base font-bold tracking-[0.2em] uppercase text-emerald-100">
+            Frozen Fish &bull; Turkey &bull; Chicken &bull; Prawns &bull; Ice Block
+          </p>
+
+          <p class="text-base sm:text-lg text-emerald-50 max-w-2xl mx-auto leading-relaxed">
+            Quick service and affordable frozen foods right at 1a Omobola St, off Isiba Oluwo Street, Alimosho, Lagos.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=NextPhase+Foods+1a+Omobola+St+off+Isiba+Oluwo+Street+Alimosho+Lagos"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-white text-brandGreen hover:bg-emerald-50 font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-md active:scale-95 transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Get Directions
+            </a>
+            <a
+              href="tel:+2347063979520"
+              class="inline-flex items-center gap-2 bg-brandIce hover:bg-sky-600 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-md active:scale-95 transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              Call +234 706 397 9520
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Who We Are / About -->
+      <section id="about" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center space-y-6">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandGreen tracking-tight">
+            Who We Are
+          </h2>
+          <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+            NextPhase Foods is a trusted frozen food store located at 1a Omobola Street, off Isiba Oluwo Street, Alimosho, Lagos.
+          </p>
+          <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+            We sell a wide variety of fresh-frozen fish, turkey, chicken, sausages, prawns, and ice blocks — accurately weighed on digital scales and priced fairly for households, caterers, and food businesses.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. What We Sell (Clean 3-column list straight from their Google listing) -->
+      <section id="products" class="py-16 sm:py-24 px-4 sm:px-6 bg-emerald-50/50 border-y border-emerald-100">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brandGreen tracking-tight">
+              What We Sell
+            </h2>
+            <p class="text-gray-600 text-base sm:text-lg mt-2">
+              Freshly stored in industrial cold-room freezers and ready for pickup.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Fish -->
+            <div class="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm">
+              <h3 class="text-xl font-extrabold text-brandGreen mb-4">Varieties of Fish</h3>
+              <ul class="space-y-2.5 text-sm sm:text-base text-gray-700 font-medium">
+                <li>&bull; Panla</li>
+                <li>&bull; Titus</li>
+                <li>&bull; Kote</li>
+                <li>&bull; Tilapia</li>
+                <li>&bull; Owere</li>
+                <li>&bull; Red Snipper</li>
+              </ul>
+            </div>
+
+            <!-- Turkey & Chicken -->
+            <div class="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm">
+              <h3 class="text-xl font-extrabold text-brandGreen mb-4">Turkey &amp; Chicken</h3>
+              <ul class="space-y-2.5 text-sm sm:text-base text-gray-700 font-medium">
+                <li>&bull; Turkey Thigh &amp; Wings (Medium &amp; Big)</li>
+                <li>&bull; Orobo &amp; Normal Chicken</li>
+                <li>&bull; Soft &amp; Full Chicken</li>
+                <li>&bull; Chicken Wings &amp; Chest</li>
+                <li>&bull; Boneless &amp; Gizzards</li>
+              </ul>
+            </div>
+
+            <!-- Seafood, Extras & Ice -->
+            <div class="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm">
+              <h3 class="text-xl font-extrabold text-sky-600 mb-4">Extras &amp; Ice Block</h3>
+              <ul class="space-y-2.5 text-sm sm:text-base text-gray-700 font-medium">
+                <li>&bull; Sausages</li>
+                <li>&bull; Prawns</li>
+                <li>&bull; Ice Blocks for Sale</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Inside Our Store (5 Bold Scrollable Photo Spots — Great on Laptop & Mobile) -->
+      <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brandGreen tracking-tight">
+              Inside NextPhase Foods
+            </h2>
+            <p class="text-gray-600 text-base sm:text-lg mt-2 max-w-xl mx-auto">
+              Clean cold-room storage, accurate digital weighing scales, and easy roadside access.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Spot 1: Full-width Storefront -->
+            <div class="md:col-span-2 relative group rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-gray-100">
+              <img
+                src="images/store-front.jpg"
+                alt="NextPhase Foods storefront"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x600/0F5132/FFFFFF?text=NextPhase+Foods+Storefront';"
+                class="w-full h-72 sm:h-96 lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6 sm:p-10">
+                <div>
+                  <h3 class="text-white text-3xl sm:text-5xl font-extrabold tracking-tight drop-shadow-md">
+                    NextPhase Foods
+                  </h3>
+                  <p class="text-emerald-100 text-sm sm:text-base font-medium mt-1">
+                    1a Omobola St, off Isiba Oluwo Street, Alimosho, Lagos
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spot 2: Frozen Poultry -->
+            <div class="relative group rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-gray-100">
+              <img
+                src="images/frozen-poultry.jpg"
+                alt="Frozen chicken and turkey in deep freezer"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0F5132/FFFFFF?text=Frozen+Turkey+%26+Chicken';"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6 sm:p-8">
+                <div>
+                  <h3 class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-md">
+                    Turkey &amp; Chicken
+                  </h3>
+                  <p class="text-emerald-100 text-xs sm:text-sm font-medium mt-1">
+                    Medium &amp; big sizes, gizzards, wings &amp; full chicken
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spot 3: Cold Room & Freezers -->
+            <div class="relative group rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-gray-100">
+              <img
+                src="images/cold-room.jpg"
+                alt="Cold room and industrial freezers"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0EA5E9/FFFFFF?text=Cold+Room+%26+Freezers';"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6 sm:p-8">
+                <div>
+                  <h3 class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-md">
+                    Cold Room
+                  </h3>
+                  <p class="text-emerald-100 text-xs sm:text-sm font-medium mt-1">
+                    Walk-in cold room &amp; deep-freeze storage
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spot 4: Digital Scales -->
+            <div class="relative group rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-gray-100">
+              <img
+                src="images/scales.jpg"
+                alt="Digital weighing scales"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0F5132/FFFFFF?text=Accurate+Weighing';"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6 sm:p-8">
+                <div>
+                  <h3 class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-md">
+                    Accurate Weighing
+                  </h3>
+                  <p class="text-emerald-100 text-xs sm:text-sm font-medium mt-1">
+                    Honest, calibrated digital Camry scales
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spot 5: Ice Block -->
+            <div class="relative group rounded-3xl overflow-hidden shadow-lg border border-gray-100 bg-gray-100">
+              <img
+                src="images/ice-block.jpg"
+                alt="Ice block for sale banner"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0EA5E9/FFFFFF?text=Ice+Block+For+Sale';"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6 sm:p-8">
+                <div>
+                  <h3 class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-md">
+                    Ice Block
+                  </h3>
+                  <p class="text-sky-100 text-xs sm:text-sm font-medium mt-1">
+                    Available for sale daily
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Why Choose Us (Bold Stacked Blocks) -->
+      <section id="why-us" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandGreen tracking-tight mb-12">
+            Why Choose Us
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-brandGreen text-white py-12 px-8 rounded-2xl shadow-sm">
+              <h3 class="text-2xl sm:text-3xl font-bold">Quick Service</h3>
+              <div class="w-12 h-1 bg-sky-300 mx-auto my-4 rounded-full"></div>
+              <p class="text-base sm:text-lg text-emerald-50">
+                Fast, courteous service so you get in and out with zero stress.
+              </p>
+            </div>
+
+            <div class="bg-brandGreen text-white py-12 px-8 rounded-2xl shadow-sm">
+              <h3 class="text-2xl sm:text-3xl font-bold">Wide Variety</h3>
+              <div class="w-12 h-1 bg-sky-300 mx-auto my-4 rounded-full"></div>
+              <p class="text-base sm:text-lg text-emerald-50">
+                Fish, turkey, chicken, gizzards, sausages, prawns &amp; ice blocks.
+              </p>
+            </div>
+
+            <div class="bg-brandGreen text-white py-12 px-8 rounded-2xl shadow-sm">
+              <h3 class="text-2xl sm:text-3xl font-bold">Affordable Prices</h3>
+              <div class="w-12 h-1 bg-sky-300 mx-auto my-4 rounded-full"></div>
+              <p class="text-base sm:text-lg text-emerald-50">
+                Fair market pricing weighed honestly on digital scales.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Customer Reviews (Straight from their real Google reviews) -->
+      <section id="reviews" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="max-w-3xl mx-auto text-center">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brandGreen mb-2">
+            4.3 ★ Google Rating (16 Reviews)
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandGreen tracking-tight mb-12">
+            Hear From Our Customers
+          </h2>
+
+          <div class="relative border-4 border-brandGreen rounded-lg bg-white px-8 py-10 shadow-sm">
+            <p id="testimonialText" class="text-gray-700 text-base sm:text-lg leading-relaxed">
+              &ldquo;Quick service and affordable frozen food, any choice.&rdquo;
+            </p>
+            <div class="w-5 h-5 bg-white border-r-4 border-b-4 border-brandGreen rotate-45 absolute -bottom-3 left-1/2 -translate-x-1/2"></div>
+          </div>
+
+          <div class="mt-8 space-y-1">
+            <p id="testimonialAuthor" class="font-bold text-gray-900 text-base">Google Customer</p>
+            <p class="text-sm font-semibold text-brandGreen">Verified Review</p>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-2.5">
+            <button type="button" onclick="setTestimonial(0)" class="testimonial-dot w-3 h-3 rounded-full bg-brandGreen transition-all cursor-pointer" aria-label="Review 1"></button>
+            <button type="button" onclick="setTestimonial(1)" class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-brandGreen/60 transition-all cursor-pointer" aria-label="Review 2"></button>
+            <button type="button" onclick="setTestimonial(2)" class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-brandGreen/60 transition-all cursor-pointer" aria-label="Review 3"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer id="contact" class="bg-brandGreen text-white pt-16 pb-10 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/20">
+          <div class="md:col-span-6 space-y-4">
+            <h3 class="text-2xl font-extrabold">Get In Touch</h3>
+            <p class="text-emerald-50 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white">Address:</strong> 1a Omobola St, off Isiba Oluwo Street, Alimosho, Lagos 102213, Nigeria
+            </p>
+            <div class="space-y-3 text-sm sm:text-base pt-1">
+              <a href="tel:+2347063979520" class="flex items-center gap-3 text-emerald-50 hover:text-white transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span>Store Phone: +234 706 397 9520</span>
+              </a>
+              <div class="flex items-start gap-3 text-emerald-50">
+                <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="space-y-0.5">
+                  <p><strong class="text-white">Mon, Wed, Fri–Sat:</strong> 8:00 AM – 7:00 PM</p>
+                  <p><strong class="text-white">Tue, Thu:</strong> 8:00 AM – 6:00 PM</p>
+                </div>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=NextPhase+Foods+1a+Omobola+St+off+Isiba+Oluwo+Street+Alimosho+Lagos"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 font-bold text-white underline underline-offset-4 pt-1 hover:text-emerald-100"
+              >
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 space-y-4">
+            <h4 class="text-lg font-bold">Quick Links</h4>
+            <ul class="space-y-2.5 text-sm text-emerald-50">
+              <li><a href="#home" class="hover:text-white transition-colors">&rsaquo; Home</a></li>
+              <li><a href="#about" class="hover:text-white transition-colors">&rsaquo; About Us</a></li>
+              <li><a href="#products" class="hover:text-white transition-colors">&rsaquo; What We Sell</a></li>
+              <li><a href="#gallery" class="hover:text-white transition-colors">&rsaquo; Inside Store</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-4">
+            <h4 class="text-lg font-bold">Departments</h4>
+            <ul class="space-y-2.5 text-sm text-emerald-50">
+              <li><a href="#products" class="hover:text-white transition-colors">&rsaquo; Frozen Fish</a></li>
+              <li><a href="#products" class="hover:text-white transition-colors">&rsaquo; Turkey &amp; Chicken</a></li>
+              <li><a href="#products" class="hover:text-white transition-colors">&rsaquo; Sausages &amp; Prawns</a></li>
+              <li><a href="#gallery" class="hover:text-white transition-colors">&rsaquo; Ice Block</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p class="text-2xl font-black tracking-tight">Next<span class="text-sky-300">Phase</span> Foods</p>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">
+              Quality frozen fish, turkey, chicken, prawns &amp; ice blocks in Alimosho, Lagos.
+            </p>
+          </div>
+          <p class="text-xs text-emerald-100">
+            &copy; 2026 NextPhase Foods. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/2347063979520"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 group"
+      aria-label="Chat with NextPhase Foods on WhatsApp"
+    >
+      <span class="hidden sm:inline-block bg-white text-gray-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-lg border border-gray-100">
+        Order / Ask? <strong>Chat with us</strong>
+      </span>
+      <span class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white flex items-center justify-center shadow-xl active:scale-95 transition-all">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+        </svg>
+      </span>
+    </a>
+
+  </div>
+
+  <script>
+    function enterSite() {
+      const splash = document.getElementById('splash-screen');
+      const mainContent = document.getElementById('main-content');
+      if (!splash || splash.classList.contains('splash-open')) return;
+      splash.classList.add('splash-open');
+      mainContent.classList.remove('content-hidden');
+      mainContent.classList.add('content-visible');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.body.classList.add('overflow-hidden');
+    document.getElementById('splash-screen').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') enterSite();
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    const testimonials = [
+      {
+        text: '“Quick service and affordable frozen food, any choice.”',
+        author: 'Google Customer',
+      },
+      {
+        text: '“Courtesy and Availability!”',
+        author: 'u. james Ikpe',
+      },
+      {
+        text: '“I love this place — great! Different varieties available.”',
+        author: 'Gbémiga A',
+      },
+    ];
+
+    function setTestimonial(index) {
+      document.getElementById('testimonialText').textContent = testimonials[index].text;
+      document.getElementById('testimonialAuthor').textContent = testimonials[index].author;
+      document.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+        dot.classList.toggle('bg-brandGreen', i === index);
+        dot.classList.toggle('bg-gray-300', i !== index);
+      });
+    }
+  </script>
+</body>
+</html>
